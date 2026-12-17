@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I miei allenamenti</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f4f6f8;color:#1c2b33;padding-bottom:70px}
+header{background:#1f4e5f;color:#fff;padding:18px 16px 22px}
+header h1{font-size:1.25rem;font-weight:600}
+header p{font-size:.82rem;opacity:.85;margin-top:4px}
+nav{display:flex;flex-wrap:wrap;gap:5px;padding:12px 10px 0;position:sticky;top:0;background:#f4f6f8;z-index:10}
+nav button{flex:1 1 22%;padding:10px 2px;border:none;border-radius:10px;background:#e2e9ec;color:#1f4e5f;font-size:.78rem;font-weight:600;cursor:pointer}
+nav button.active{background:#1f4e5f;color:#fff}
+main{padding:12px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card h2{font-size:1rem;color:#1f4e5f;margin-bottom:4px}
+.meta{font-size:.78rem;color:#5f7681;margin-bottom:12px}
+.ex{border-top:1px solid #edf1f3;padding:12px 0}
+.ex:first-of-type{border-top:none}
+.ex .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ex .name{font-weight:600;font-size:.92rem}
+.ex .eq{font-size:.74rem;color:#7b8f99;margin-top:2px}
+.ex .sug{font-size:.74rem;color:#1f4e5f;background:#eaf1f4;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.ss{font-size:.68rem;font-weight:700;color:#8a4fa8;text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
+.inputs{display:flex;gap:8px;margin-top:9px}
+.inputs label{flex:1;font-size:.7rem;color:#5f7681;display:flex;flex-direction:column;gap:3px}
+.inputs input,select,textarea,.full input{width:100%;padding:9px;border:1px solid #d3dee3;border-radius:8px;font-size:.9rem;background:#fbfcfd;font-family:inherit}
+.full{font-size:.7rem;color:#5f7681;display:flex;flex-direction:column;gap:3px;margin-top:10px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#1f4e5f;color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;margin-top:14px}
+.hist{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.hist .hd{display:flex;justify-content:space-between;font-size:.88rem;font-weight:600;color:#1f4e5f}
+.hist .dt{font-size:.74rem;color:#7b8f99;font-weight:400}
+.hist ul{list-style:none;margin-top:8px}
+.hist li{font-size:.8rem;color:#3d535d;padding:3px 0;border-bottom:1px dashed #eef2f4}
+.hist li:last-child{border:none}
+.hist li span{color:#1f4e5f;font-weight:600}
+.hist .note{font-size:.8rem;color:#3d535d;margin-top:8px;font-style:italic;background:#f7fafb;padding:8px;border-radius:8px}
+.del{background:none;border:none;color:#b04a3f;font-size:.75rem;cursor:pointer;margin-top:8px}
+.empty{text-align:center;color:#8fa3ac;font-size:.85rem;padding:30px 10px}
+.pr{font-size:.75rem;color:#2e7d5b;font-weight:600;margin-top:8px;padding:0 4px}
+.pace{margin-top:12px;background:#eaf1f4;border-radius:10px;padding:12px;text-align:center;font-size:.9rem;color:#1f4e5f}
+.pace b{font-size:1.25rem}
+.cal{background:#fff;border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.cal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal .top b{font-size:.95rem;color:#1f4e5f;text-transform:capitalize}
+.cal .top button{border:none;background:#e2e9ec;color:#1f4e5f;width:32px;height:32px;border-radius:8px;font-size:1rem;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid .dow{font-size:.65rem;text-align:center;color:#8fa3ac;font-weight:600;padding-bottom:4px}
+.day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.78rem;border-radius:8px;color:#3d535d;cursor:pointer}
+.day.today{outline:1.5px solid #1f4e5f}
+.day.sel{background:#1f4e5f;color:#fff}
+.day.empty{visibility:hidden}
+.dots{display:flex;gap:2px;margin-top:2px;height:5px}
+.dot{width:5px;height:5px;border-radius:50%;display:inline-block}
+.dot.s1{background:#2e7d5b}.dot.s2{background:#c47a2c}.dot.s3{background:#3d6ea8}.dot.Y{background:#8a4fa8}.dot.R{background:#c0483e}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px;font-size:.65rem;color:#5f7681}
+.legend span{display:flex;align-items:center;gap:4px}
+.export{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.export .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.switch{position:relative;width:46px;height:26px;flex:0 0 46px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#cdd9de;border-radius:26px;cursor:pointer;transition:.2s}
+.slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.slider{background:#2e7d5b}
+.switch input:checked+.slider:before{transform:translateX(20px)}
+.vid{display:inline-block;margin-top:8px;font-size:.78rem;font-weight:600;color:#c0483e;text-decoration:none;background:#fdf0ee;padding:6px 10px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>I miei allenamenti</h1>
+  <p>Schede, yoga e corsa. I dati restano sul tuo telefono.</p>
+</header>
+<nav>
+  <button class="active" onclick="tab('1',this)">Scheda 1</button>
+  <button onclick="tab('2',this)">Scheda 2</button>
+  <button onclick="tab('3',this)">Scheda 3</button>
+  <button onclick="tab('Y',this)">Yoga</button>
+  <button onclick="tab('R',this)">Corsa</button>
+  <button onclick="tab('H',this)">Storico</button>
+  <button onclick="tab('G',this)">Descrizione</button>
+</nav>
+<main id="main"></main>
+<footer style="position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e4ebee;padding:9px;font-size:.7rem;color:#8fa3ac;text-align:center">Salvataggio automatico sul dispositivo</footer>
+<script>
+/* f: kg = kg+rip, reps = solo rip, min = solo minuti */
+const SCHEDE={
+'1':{key:'s1',title:"Scheda 1 - Spalle e braccia",meta:"Superserie: i due esercizi di seguito senza pausa, poi 60\" di recupero. Circa 20-25 minuti",ex:[
+ {n:"Alzate laterali in piedi",e:"2 manubri",sug:"3x12",f:"kg",ss:"Superserie A"},
+ {n:"Alzate frontali alternate",e:"2 manubri",sug:"3x12",f:"kg",ss:"Superserie A"},
+ {n:"Curl alternato in piedi",e:"2 manubri",sug:"3x12",f:"kg",ss:"Superserie B"},
+ {n:"Lento seduto",e:"2 manubri",sug:"3x8",f:"kg",ss:"Superserie B"},
+ {n:"Dips su sedia, gambe piegate",e:"Sedia stabile",sug:"3 x max",f:"reps",ss:"Singolo, recupero 45\""}]},
+'2':{key:'s2',title:"Scheda 2 - Schiena e petto",meta:"Superserie: i due esercizi di seguito senza pausa, poi 60\" di recupero. Circa 20-25 minuti",ex:[
+ {n:"Rematore con manubrio (pausa 2\" in alto)",e:"1 manubrio",sug:"3x6 per lato",f:"kg",ss:"Superserie A"},
+ {n:"Piegamenti sulle ginocchia",e:"Tappetino",sug:"3x10",f:"reps",ss:"Superserie A"},
+ {n:"Rematore a 2 manubri",e:"2 manubri",sug:"3x12",f:"kg",ss:"Superserie B"},
+ {n:"Chest press con elastico",e:"Elastico",sug:"3x12",f:"reps",ss:"Superserie B"},
+ {n:"Superman a terra",e:"Tappetino",sug:"3x15",f:"reps",ss:"Singolo, recupero 30\""}]},
+'3':{key:'s3',title:"Scheda 3 - Core e gambe",meta:"2 serie, RPE 6. Recupero 1' (30\" tra i lati). Circa 15-20 minuti. Riscaldamento: gatto-mucca x10, squat con torsioni x10, world greatest stretch x8 per lato",ex:[
+ {n:"Plank frontale sui polsi",e:"Tappetino",sug:"30\"",f:"min"},
+ {n:"Plank laterale sul gomito",e:"Tappetino",sug:"30\" per lato",f:"min"},
+ {n:"Ponte glutei a terra",e:"Tappetino",sug:"12 rip",f:"reps"},
+ {n:"Affondi in avanti",e:"Corpo libero",sug:"8 per lato",f:"reps"},
+ {n:"Squat",e:"Corpo libero",sug:"12 rip",f:"reps"},
+ {n:"Calf raise",e:"Corpo libero",sug:"15 rip",f:"reps"}]}
+};
+const TYPES={s1:'Scheda 1',s2:'Scheda 2',s3:'Scheda 3',Y:'Yoga',R:'Corsa'};
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const DESCR=[
+{sec:"Scheda 1 - Spalle e braccia",items:[
+ {n:"Alzate laterali in piedi",t:"In piedi, manubri lungo i fianchi. Solleva le braccia di lato fino all'altezza delle spalle, gomiti leggermente piegati, poi scendi lentamente. Non dondolare il busto e non salire con le spalle verso le orecchie.",v:"alzate laterali manubri tecnica"},
+ {n:"Alzate frontali alternate",t:"Solleva un manubrio alla volta davanti a te fino all'altezza delle spalle, poi scendi con controllo e cambia braccio. Busto fermo, pancia attiva.",v:"alzate frontali alternate manubri tecnica"},
+ {n:"Curl alternato in piedi",t:"Gomiti vicini ai fianchi. Piega un braccio portando il manubrio verso la spalla, ruotando il palmo verso l'alto, poi scendi lentamente e alterna. Evita di spingere con la schiena.",v:"curl alternato manubri tecnica"},
+ {n:"Lento seduto",t:"Seduta con la schiena dritta, manubri all'altezza delle spalle. Spingi verso l'alto fino a distendere le braccia, poi scendi controllando. Pancia attiva per non inarcare la schiena.",v:"lento avanti seduto manubri tecnica"},
+ {n:"Dips su sedia, gambe piegate",t:"Mani sul bordo di una sedia stabile (appoggiata al muro), ginocchia piegate. Scendi piegando i gomiti all'indietro, poi spingi per risalire. Spalle lontane dalle orecchie. Esercizio per i tricipiti.",v:"dips su sedia tricipiti tecnica"}]},
+{sec:"Scheda 2 - Schiena e petto",items:[
+ {n:"Rematore con manubrio",t:"Una mano e un ginocchio su un appoggio stabile, schiena piatta. Tira il manubrio verso il fianco, gomito indietro, fai una pausa di 2 secondi in alto, poi scendi lentamente.",v:"rematore con manubrio un braccio tecnica"},
+ {n:"Piegamenti sulle ginocchia",t:"Mani sotto le spalle, ginocchia a terra, corpo in linea dalle ginocchia alla testa. Scendi con il petto verso terra, gomiti a circa 45 gradi dal busto, e risali.",v:"piegamenti sulle ginocchia tecnica"},
+ {n:"Chest press con elastico",t:"Fai passare l'elastico dietro la schiena all'altezza delle scapole e afferra le estremità davanti al petto. Un piede avanti, schiena dritta, addome contratto. Spingi le mani in avanti fino a distendere le braccia, poi torna lentamente.",v:"chest press con elastico in piedi tecnica"},
+ {n:"Rematore a 2 manubri",t:"Busto inclinato in avanti con schiena piatta e ginocchia morbide. Tira entrambi i manubri verso i fianchi, stringendo le scapole, poi scendi controllando.",v:"rematore con due manubri busto inclinato tecnica"},
+ {n:"Superman a terra",t:"A pancia in giù, braccia davanti. Solleva contemporaneamente braccia e gambe, tieni un secondo e scendi. Movimento lento, sguardo verso il pavimento. Rinforza la schiena.",v:"superman a terra esercizio schiena tecnica"}]},
+{sec:"Scheda 3 - Core e gambe",items:[
+ {n:"Plank frontale sui polsi",t:"Appoggiata sui polsi e sulle punte dei piedi, corpo dritto come una tavola, pancia e glutei attivi. Non far cadere i fianchi.",v:"plank frontale tecnica corretta"},
+ {n:"Plank laterale sul gomito",t:"Sul fianco, appoggiata su un gomito e sul bordo del piede. Solleva il bacino e tieni il corpo in linea. Fai entrambi i lati.",v:"plank laterale tecnica corretta"},
+ {n:"Ponte glutei a terra",t:"Sdraiata, ginocchia piegate e piedi a terra. Spingi sui talloni e solleva il bacino fino a una linea dritta tra spalle e ginocchia. Stringi i glutei in alto per un secondo e scendi con controllo. Non inarcare la schiena.",v:"ponte glutei esecuzione corretta"},
+ {n:"Affondi in avanti",t:"Passo avanti e scendi finché il ginocchio dietro sfiora terra, poi spingi per tornare su. Busto dritto, ginocchio davanti allineato al piede.",v:"affondi in avanti tecnica corretta"},
+ {n:"Squat",t:"Piedi alla larghezza delle spalle. Scendi spingendo il sedere indietro, petto aperto, ginocchia verso l'esterno, poi risali spingendo sui talloni.",v:"squat corpo libero tecnica corretta"},
+ {n:"Calf raise",t:"In piedi, sollevati sulle punte e scendi lentamente. Pausa breve in alto per sentire il polpaccio.",v:"calf raise polpacci a corpo libero"},
+ {n:"Riscaldamento: gatto-mucca",t:"A quattro zampe, alterna inarcamento e arrotondamento della schiena seguendo il respiro. 10 ripetizioni.",v:"gatto mucca esercizio mobilità"},
+ {n:"Riscaldamento: world greatest stretch",t:"Affondo profondo con una mano a terra, ruota il busto aprendo il braccio verso il soffitto. Mobilizza anche, schiena e spalle. 8 per lato.",v:"world greatest stretch"}]},
+{sec:"Yoga",items:[
+ {n:"Rilassamento / stretching",t:"Pratica dolce per sciogliere la tensione, con posizioni tenute a lungo e respiro lento.",v:"yoga rilassamento stretching principianti"},
+ {n:"Mobilità mattutina",t:"Movimenti articolari leggeri per svegliare il corpo: anche, spalle, colonna.",v:"yoga mattina mobilità"},
+ {n:"Hatha",t:"Posizioni tenute con calma e attenzione al respiro. Ritmo lento, ottimo per tecnica e concentrazione.",v:"hatha yoga principianti"},
+ {n:"Vinyasa / flow",t:"Sequenze che scorrono una nell'altra seguendo il respiro. Più dinamico.",v:"vinyasa yoga flow principianti"},
+ {n:"Yin",t:"Posizioni passive tenute per alcuni minuti per lavorare in profondità. Molto lenta.",v:"yin yoga principianti"},
+ {n:"Respirazione",t:"Solo lavoro sul respiro, seduta o sdraiata. Calma e aiuta a dormire.",v:"yoga respirazione pranayama principianti"}]},
+{sec:"Corsa",items:[
+ {n:"Corsa facile",t:"Ritmo in cui riesci a parlare. È la base dell'allenamento e la maggior parte delle uscite dovrebbe essere così.",v:"corsa facile ritmo conversazione principianti"},
+ {n:"Ritmo",t:"Più sostenuto della corsa facile, impegnativo ma controllato, per tratti medio-lunghi.",v:"corsa a ritmo allenamento"},
+ {n:"Intervalli",t:"Alterni tratti veloci a tratti di recupero lento o camminata. Allena velocità e resistenza.",v:"corsa intervalli allenamento principianti"},
+ {n:"Lungo",t:"La corsa più lunga della settimana, a ritmo facile. Costruisce la resistenza.",v:"corsa lunga lenta allenamento"}]}
+];
+const KEY='allenamenti_v3', AKEY='autoExport';
+function getS(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function saveS(s){localStorage.setItem(KEY,JSON.stringify(s))}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function label(d){return d.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})}
+function autoOn(){return localStorage.getItem(AKEY)==='1'}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function paceStr(km,min){km=parseFloat(String(km).replace(',','.'));min=parseFloat(String(min).replace(',','.'));if(!km||!min||km<=0)return '';const p=min/km;let m=Math.floor(p),s=Math.round((p-m)*60);if(s===60){m++;s=0}return m+':'+String(s).padStart(2,'0')}
+let cur='1';
+let calY=new Date().getFullYear(), calM=new Date().getMonth(), selDay=null;
+function tab(k,el){cur=k;document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');selDay=null;render()}
+function render(){
+ const m=document.getElementById('main');
+ if(cur==='G'){m.innerHTML=descrHTML();return}
+ if(cur==='H'){m.innerHTML=histHTML();return}
+ if(cur==='Y'){m.innerHTML=yogaHTML();return}
+ if(cur==='R'){m.innerHTML=runHTML();return}
+ const c=SCHEDE[cur];
+ let h=`<div class="card"><h2>${c.title}</h2><div class="meta">${c.meta}</div>`;
+ let lastSS='';
+ c.ex.forEach((x,i)=>{
+  if(x.ss&&x.ss!==lastSS){h+=`<div class="ss">${x.ss}</div>`}
+  lastSS=x.ss||'';
+  h+=`<div class="ex"><div class="top"><div><div class="name">${x.n}</div><div class="eq">${x.e}</div></div><div class="sug">${x.sug}</div></div>`;
+  if(x.f==='min')h+=`<div class="inputs"><label>Minuti<input type="number" step="0.1" id="mn${i}" placeholder="0"></label></div>`;
+  else if(x.f==='reps')h+=`<div class="inputs"><label>Ripetizioni<input type="number" id="rp${i}" placeholder="0"></label></div>`;
+  else h+=`<div class="inputs"><label>Kg<input type="number" step="0.5" id="kg${i}" placeholder="0"></label><label>Ripetizioni<input type="number" id="rp${i}" placeholder="0"></label></div>`;
+  h+=`</div>`;
+ });
+ h+=`<label class="full">Note della sessione (esercizi extra, come ti sei sentita)<textarea id="note" rows="3" placeholder="Facoltativo"></textarea></label>`;
+ h+=`<button class="btn" onclick="saveScheda()">Salva sessione</button></div><div class="pr" id="pr"></div>`;
+ m.innerHTML=h;showPR();
+}
+function yogaHTML(){
+ return `<div class="card"><h2>Sessione di yoga</h2><div class="meta">Registra durata, tipo di pratica e note</div>
+ <label class="full">Minuti<input type="number" id="yMin" placeholder="es. 15"></label>
+ <label class="full">Tipologia di pratica<select id="yType"><option>Rilassamento / stretching</option><option>Mobilità mattutina</option><option>Hatha</option><option>Vinyasa / flow</option><option>Yin</option><option>Respirazione</option><option>Altro</option></select></label>
+ <label class="full">Note<textarea id="yNote" rows="3" placeholder="Come ti sei sentita? Quali posizioni?"></textarea></label>
+ <button class="btn" onclick="saveYoga()">Salva sessione</button></div>`;
+}
+function runHTML(){
+ return `<div class="card"><h2>Sessione di corsa</h2><div class="meta">Distanza e durata: il passo si calcola da solo</div>
+ <div class="inputs"><label>Distanza (km)<input type="number" step="0.01" id="rKm" placeholder="es. 5" oninput="updPace()"></label>
+ <label>Durata (minuti)<input type="number" step="0.1" id="rMin" placeholder="es. 30" oninput="updPace()"></label></div>
+ <div class="pace" id="paceBox">Passo medio: <b>--:--</b> min/km</div>
+ <label class="full">Tipo di corsa<select id="rType"><option>Facile</option><option>Ritmo</option><option>Intervalli</option><option>Lungo</option></select></label>
+ <label class="full">Note<textarea id="rNote" rows="3" placeholder="Percorso, sensazioni, meteo..."></textarea></label>
+ <button class="btn" onclick="saveRun()">Salva sessione</button></div>`;
+}
+function updPace(){const p=paceStr(document.getElementById('rKm').value,document.getElementById('rMin').value);document.getElementById('paceBox').innerHTML='Passo medio: <b>'+(p||'--:--')+'</b> min/km'}
+function afterSave(){if(autoOn())exportCSV()}
+function saveYoga(){
+ const min=document.getElementById('yMin').value;
+ if(!min){alert('Inserisci i minuti.');return}
+ const s=getS();
+ s.unshift({id:Date.now(),type:'Y',date:iso(new Date()),label:label(new Date()),minutes:min,kind:document.getElementById('yType').value,notes:document.getElementById('yNote').value});
+ saveS(s);alert('Sessione di yoga salvata!');afterSave();render();
+}
+function saveRun(){
+ const km=document.getElementById('rKm').value,min=document.getElementById('rMin').value;
+ if(!km||!min){alert('Inserisci distanza e durata.');return}
+ const s=getS();
+ s.unshift({id:Date.now(),type:'R',date:iso(new Date()),label:label(new Date()),km:km,minutes:min,pace:paceStr(km,min),kind:document.getElementById('rType').value,notes:document.getElementById('rNote').value});
+ saveS(s);alert('Corsa salvata!');afterSave();render();
+}
+function saveScheda(){
+ const c=SCHEDE[cur],rows=[];
+ c.ex.forEach((x,i)=>{
+  if(x.f==='min'){const mn=document.getElementById('mn'+i).value;if(mn)rows.push({n:x.n,min:mn})}
+  else if(x.f==='reps'){const rp=document.getElementById('rp'+i).value;if(rp)rows.push({n:x.n,rp:rp})}
+  else{const kg=document.getElementById('kg'+i).value,rp=document.getElementById('rp'+i).value;if(kg||rp)rows.push({n:x.n,kg:kg,rp:rp})}
+ });
+ if(!rows.length){alert('Inserisci almeno un dato.');return}
+ const s=getS();
+ s.unshift({id:Date.now(),type:c.key,date:iso(new Date()),label:label(new Date()),rows,notes:document.getElementById('note').value});
+ saveS(s);alert('Sessione salvata!');afterSave();
+ document.querySelectorAll('main input, main textarea').forEach(i=>i.value='');
+ showPR();
+}
+function showPR(){
+ const key=SCHEDE[cur].key;
+ const s=getS().filter(x=>x.type===key);
+ if(!s.length)return;
+ const best={};
+ s.forEach(sess=>(sess.rows||[]).forEach(r=>{const kg=parseFloat(r.kg)||0;if(kg>(best[r.n]||0))best[r.n]=kg}));
+ const list=Object.entries(best).filter(([n,v])=>v>0);
+ const el=document.getElementById('pr');
+ if(el&&list.length)el.innerHTML='Record attuali: '+list.map(([n,v])=>`${n} <b>${v} kg</b>`).join(' - ');
+}
+function csvEscape(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCSV(){
+ const all=getS();
+ if(!all.length){alert('Non ci sono ancora sessioni da esportare.');return}
+ let rows=[['Data','Tipo','Esercizio','Kg','Ripetizioni','Minuti','Km','Passo (min/km)','Note']];
+ [...all].reverse().forEach(x=>{
+  if(x.type==='Y')rows.push([x.date,'Yoga',x.kind||'','','',x.minutes,'','',x.notes||'']);
+  else if(x.type==='R')rows.push([x.date,'Corsa',x.kind||'','','',x.minutes,x.km,x.pace||'',x.notes||'']);
+  else (x.rows||[]).forEach(r=>rows.push([x.date,TYPES[x.type]||x.type,r.n,r.kg||'',r.rp||'',r.min||'','','',x.notes||'']));
+ });
+ const csv='\uFEFF'+rows.map(r=>r.map(csvEscape).join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='allenamenti_'+iso(new Date())+'.csv';
+ document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+function toggleAuto(v){localStorage.setItem(AKEY,v?'1':'0')}
+function histHTML(){
+ const all=getS();
+ const byDate={};
+ all.forEach(x=>{(byDate[x.date]=byDate[x.date]||[]).push(x)});
+ const first=new Date(calY,calM,1);
+ const days=new Date(calY,calM+1,0).getDate();
+ const start=(first.getDay()+6)%7;
+ const today=iso(new Date());
+ let g='<div class="cal"><div class="top"><button onclick="moveMonth(-1)">‹</button><b>'+first.toLocaleDateString('it-IT',{month:'long',year:'numeric'})+'</b><button onclick="moveMonth(1)">›</button></div><div class="grid">';
+ ['L','M','M','G','V','S','D'].forEach(d=>g+=`<div class="dow">${d}</div>`);
+ for(let i=0;i<start;i++)g+='<div class="day empty"></div>';
+ for(let d=1;d<=days;d++){
+  const ds=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  const sess=byDate[ds]||[];
+  const dots=[...new Set(sess.map(x=>x.type))].map(t=>`<span class="dot ${t}"></span>`).join('');
+  g+=`<div class="day${ds===today?' today':''}${selDay===ds?' sel':''}" onclick="pickDay('${ds}')">${d}<div class="dots">${dots}</div></div>`;
+ }
+ g+='</div><div class="legend"><span><span class="dot s1"></span>Scheda 1</span><span><span class="dot s2"></span>Scheda 2</span><span><span class="dot s3"></span>Scheda 3</span><span><span class="dot Y"></span>Yoga</span><span><span class="dot R"></span>Corsa</span></div></div>';
+ g+=`<div class="export"><h2 style="font-size:.95rem;color:#1f4e5f">Backup dei dati</h2>
+ <div class="meta" style="margin:4px 0 0">Scarica tutte le sessioni in un file CSV, apribile con Excel o Fogli Google.</div>
+ <button class="btn" style="margin-top:12px" onclick="exportCSV()">Esporta CSV</button>
+ <div class="row"><span style="font-size:.8rem;color:#3d535d">Scarica da solo dopo ogni salvataggio</span>
+ <label class="switch"><input type="checkbox" ${autoOn()?'checked':''} onchange="toggleAuto(this.checked)"><span class="slider"></span></label></div></div>`;
+ let list='';
+ let shown=all;
+ if(selDay){shown=byDate[selDay]||[];list+=`<div class="meta" style="padding:0 4px 8px;font-weight:600;color:#1f4e5f;text-transform:capitalize">${new Date(selDay+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'2-digit',month:'long'})}</div>`}
+ if(!shown.length)list+='<div class="empty">Nessuna sessione in questa data.<br>Tocca un giorno con il puntino.</div>';
+ else list+=shown.map(sessionCard).join('');
+ return g+list;
+}
+function moveMonth(d){calM+=d;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}selDay=null;render()}
+function pickDay(ds){selDay=(selDay===ds?null:ds);render()}
+function sessionCard(x){
+ const note=x.notes?`<div class="note">${esc(x.notes)}</div>`:'';
+ const del=`<button class="del" onclick="del(${x.id})">Elimina</button>`;
+ if(x.type==='Y')return `<div class="hist"><div class="hd"><span>Yoga - ${esc(x.kind)}</span><span class="dt">${x.label}</span></div><ul><li>Durata: <span>${esc(x.minutes)} min</span></li></ul>${note}${del}</div>`;
+ if(x.type==='R')return `<div class="hist"><div class="hd"><span>Corsa - ${esc(x.kind)}</span><span class="dt">${x.label}</span></div><ul><li>Distanza: <span>${esc(x.km)} km</span></li><li>Durata: <span>${esc(x.minutes)} min</span></li><li>Passo: <span>${esc(x.pace||'--')} min/km</span></li></ul>${note}${del}</div>`;
+ const rows=(x.rows||[]).map(r=>`<li>${esc(r.n)}: ${r.min?`<span>${esc(r.min)} min</span> `:''}${r.kg?`<span>${esc(r.kg)} kg</span> `:''}${r.rp?`x ${esc(r.rp)} rip`:''}</li>`).join('');
+ return `<div class="hist"><div class="hd"><span>${TYPES[x.type]||x.type}</span><span class="dt">${x.label}</span></div><ul>${rows}</ul>${note}${del}</div>`;
+}
+function del(id){if(!confirm('Eliminare questa sessione?'))return;saveS(getS().filter(x=>x.id!==id));render()}
+function descrHTML(){
+ let h='<div class="card"><h2>Descrizione degli esercizi</h2><div class="meta">Come si eseguono. Il tasto rosso apre i video su YouTube (serve internet).</div></div>';
+ DESCR.forEach(sec=>{
+  h+=`<div class="card"><h2>${sec.sec}</h2>`;
+  sec.items.forEach(x=>{
+   h+=`<div class="ex"><div class="name">${x.n}</div><p style="font-size:.82rem;color:#3d535d;margin-top:6px;line-height:1.45">${x.t}</p><a class="vid" href="${yt(x.v)}" target="_blank" rel="noopener">Guarda il video</a></div>`;
+  });
+  h+='</div>';
+ });
+ return h;
+}
+render();
+</script>
+</body>
+</html>
