@@ -296,7 +296,7 @@ function sessionCard(x){
 }
 function del(id){if(!confirm('Eliminare questa sessione?'))return;saveS(getS().filter(x=>x.id!==id));render()}
 function descrHTML(){
- let h='<div class="card"><h2>Descrizione degli esercizi</h2><div class="meta">Come si eseguono. Il tasto rosso apre i video su YouTube (serve internet).</div></div>';
+ let h='<div class="card"><h2>Descrizione degli esercizi</h2><div class="meta">Come si eseguono. Il tasto rosso apre i video su YouTube.</div></div>';
  DESCR.forEach(sec=>{
   h+=`<div class="card"><h2>${sec.sec}</h2>`;
   sec.items.forEach(x=>{
