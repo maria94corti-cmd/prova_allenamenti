@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f4f6f8;color:#1c2b33;padding-bottom:70px}
-header{background:#1f4e5f;color:#fff;padding:18px 16px 22px}
+header{background:#1f4e5f;color:#fff;padding:18px 16px}
 header h1{font-size:1.25rem;font-weight:600}
 header p{font-size:.82rem;opacity:.85;margin-top:4px}
 nav{display:flex;flex-wrap:wrap;gap:5px;padding:12px 10px 0;position:sticky;top:0;background:#f4f6f8;z-index:10}
@@ -22,11 +22,15 @@ main{padding:12px}
 .ex .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .ex .name{font-weight:600;font-size:.92rem}
 .ex .eq{font-size:.74rem;color:#7b8f99;margin-top:2px}
-.ex .sug{font-size:.74rem;color:#1f4e5f;background:#eaf1f4;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.ex .sug{font-size:.74rem;color:#2e7d5b;background:#e6f4ec;padding:2px 7px;border-radius:20px;white-space:nowrap}
 .ss{font-size:.68rem;font-weight:700;color:#8a4fa8;text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
 .inputs{display:flex;gap:8px;margin-top:9px}
-.inputs label{flex:1;font-size:.7rem;color:#5f7681;display:flex;flex-direction:column;gap:3px}
-.inputs input,select,textarea,.full input{width:100%;padding:9px;border:1px solid #d3dee3;border-radius:8px;font-size:.9rem;background:#fbfcfd;font-family:inherit}
+.setrow{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.setrow .sn{font-size:.7rem;color:#8fa3ac;width:16px;padding-bottom:11px}
+.warm{display:flex;align-items:center;gap:10px;background:#eaf1f4;border-radius:10px;padding:12px;margin-bottom:6px;font-size:.85rem;color:#1f4e5f}
+.warm input{width:22px;height:22px;flex:0 0 22px}
+.inputs label,.setrow label{flex:1;font-size:.7rem;color:#5f7681;display:flex;flex-direction:column;gap:3px}
+.inputs input,.setrow input,select,textarea,.full input{width:100%;padding:9px;border:1px solid #d3dee3;border-radius:8px;font-size:.9rem;background:#fbfcfd;font-family:inherit}
 .full{font-size:.7rem;color:#5f7681;display:flex;flex-direction:column;gap:3px;margin-top:10px}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;background:#1f4e5f;color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;margin-top:14px}
 .hist{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
@@ -71,7 +75,6 @@ main{padding:12px}
 <body>
 <header>
   <h1>I miei allenamenti</h1>
-  <p>Schede, yoga e corsa. I dati restano sul tuo telefono.</p>
 </header>
 <nav>
   <button class="active" onclick="tab('1',this)">Scheda 1</button>
@@ -85,27 +88,27 @@ main{padding:12px}
 <main id="main"></main>
 <footer style="position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e4ebee;padding:9px;font-size:.7rem;color:#8fa3ac;text-align:center">Salvataggio automatico sul dispositivo</footer>
 <script>
-/* f: kg = kg+rip, reps = solo rip, min = solo minuti */
+/* f: kg = kg+rip, reps = solo rip, sec = solo secondi; una riga per serie */
 const SCHEDE={
-'1':{key:'s1',title:"Scheda 1 - Spalle e braccia",meta:"Superserie: i due esercizi di seguito senza pausa, poi 60\" di recupero. Circa 20-25 minuti",ex:[
+'1':{key:'s1',sets:3,title:"Scheda 1 - Spalle e braccia",meta:"Superserie: i due esercizi di seguito senza pausa, poi 60\" di recupero.",ex:[
  {n:"Alzate laterali in piedi",e:"2 manubri",sug:"3x12",f:"kg",ss:"Superserie A"},
  {n:"Alzate frontali alternate",e:"2 manubri",sug:"3x12",f:"kg",ss:"Superserie A"},
  {n:"Curl alternato in piedi",e:"2 manubri",sug:"3x12",f:"kg",ss:"Superserie B"},
  {n:"Lento seduto",e:"2 manubri",sug:"3x8",f:"kg",ss:"Superserie B"},
  {n:"Dips su sedia, gambe piegate",e:"Sedia stabile",sug:"3 x max",f:"reps",ss:"Singolo, recupero 45\""}]},
-'2':{key:'s2',title:"Scheda 2 - Schiena e petto",meta:"Superserie: i due esercizi di seguito senza pausa, poi 60\" di recupero. Circa 20-25 minuti",ex:[
+'2':{key:'s2',sets:3,title:"Scheda 2 - Schiena e petto",meta:"Superserie: i due esercizi di seguito senza pausa, poi 60\" di recupero.",ex:[
  {n:"Rematore con manubrio (pausa 2\" in alto)",e:"1 manubrio",sug:"3x6 per lato",f:"kg",ss:"Superserie A"},
- {n:"Piegamenti sulle ginocchia",e:"Tappetino",sug:"3x10",f:"reps",ss:"Superserie A"},
+ {n:"Piegamenti",e:"completi o facilitati",sug:"3x10",f:"reps",ss:"Superserie A"},
  {n:"Rematore a 2 manubri",e:"2 manubri",sug:"3x12",f:"kg",ss:"Superserie B"},
  {n:"Chest press con elastico",e:"Elastico",sug:"3x12",f:"reps",ss:"Superserie B"},
- {n:"Superman a terra",e:"Tappetino",sug:"3x15",f:"reps",ss:"Singolo, recupero 30\""}]},
-'3':{key:'s3',title:"Scheda 3 - Core e gambe",meta:"2 serie, RPE 6. Recupero 1' (30\" tra i lati). Circa 15-20 minuti. Riscaldamento: gatto-mucca x10, squat con torsioni x10, world greatest stretch x8 per lato",ex:[
- {n:"Plank frontale sui polsi",e:"Tappetino",sug:"30\"",f:"min"},
- {n:"Plank laterale sul gomito",e:"Tappetino",sug:"30\" per lato",f:"min"},
- {n:"Ponte glutei a terra",e:"Tappetino",sug:"12 rip",f:"reps"},
- {n:"Affondi in avanti",e:"Corpo libero",sug:"8 per lato",f:"reps"},
- {n:"Squat",e:"Corpo libero",sug:"12 rip",f:"reps"},
- {n:"Calf raise",e:"Corpo libero",sug:"15 rip",f:"reps"}]}
+ {n:"Superman a terra",e:"dinamico o statico 30sec",sug:"3x15",f:"reps",ss:"Singolo, recupero 30\""}]},
+'3':{key:'s3',title:"Scheda 3 - Core e gambe",meta:"",warm:"Riscaldamento (gatto-mucca, squat con torsioni, affondo-stretch)",sets:2,ex:[
+ {n:"Plank frontale sui polsi",e:"Tappetino",sug:"2x30\"",f:"sec"},
+ {n:"Plank laterale sul gomito",e:"Tappetino",sug:"2x30\" per lato",f:"sec"},
+ {n:"Ponte glutei a terra",e:"Tappetino",sug:"2x12",f:"kg"},
+ {n:"Affondi in avanti",e:"Corpo libero",sug:"2x8 per lato",f:"kg"},
+ {n:"Squat",e:"Corpo libero",sug:"2x12",f:"kg"},
+ {n:"Calf raise",e:"Corpo libero",sug:"2x15",f:"reps"}]}
 };
 const TYPES={s1:'Scheda 1',s2:'Scheda 2',s3:'Scheda 3',Y:'Yoga',R:'Corsa'};
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
@@ -118,31 +121,16 @@ const DESCR=[
  {n:"Dips su sedia, gambe piegate",t:"Mani sul bordo di una sedia stabile (appoggiata al muro), ginocchia piegate. Scendi piegando i gomiti all'indietro, poi spingi per risalire. Spalle lontane dalle orecchie. Esercizio per i tricipiti.",v:"dips su sedia tricipiti tecnica"}]},
 {sec:"Scheda 2 - Schiena e petto",items:[
  {n:"Rematore con manubrio",t:"Una mano e un ginocchio su un appoggio stabile, schiena piatta. Tira il manubrio verso il fianco, gomito indietro, fai una pausa di 2 secondi in alto, poi scendi lentamente.",v:"rematore con manubrio un braccio tecnica"},
- {n:"Piegamenti sulle ginocchia",t:"Mani sotto le spalle, ginocchia a terra, corpo in linea dalle ginocchia alla testa. Scendi con il petto verso terra, gomiti a circa 45 gradi dal busto, e risali.",v:"piegamenti sulle ginocchia tecnica"},
  {n:"Chest press con elastico",t:"Fai passare l'elastico dietro la schiena all'altezza delle scapole e afferra le estremità davanti al petto. Un piede avanti, schiena dritta, addome contratto. Spingi le mani in avanti fino a distendere le braccia, poi torna lentamente.",v:"chest press con elastico in piedi tecnica"},
  {n:"Rematore a 2 manubri",t:"Busto inclinato in avanti con schiena piatta e ginocchia morbide. Tira entrambi i manubri verso i fianchi, stringendo le scapole, poi scendi controllando.",v:"rematore con due manubri busto inclinato tecnica"},
  {n:"Superman a terra",t:"A pancia in giù, braccia davanti. Solleva contemporaneamente braccia e gambe, tieni un secondo e scendi. Movimento lento, sguardo verso il pavimento. Rinforza la schiena.",v:"superman a terra esercizio schiena tecnica"}]},
 {sec:"Scheda 3 - Core e gambe",items:[
- {n:"Plank frontale sui polsi",t:"Appoggiata sui polsi e sulle punte dei piedi, corpo dritto come una tavola, pancia e glutei attivi. Non far cadere i fianchi.",v:"plank frontale tecnica corretta"},
- {n:"Plank laterale sul gomito",t:"Sul fianco, appoggiata su un gomito e sul bordo del piede. Solleva il bacino e tieni il corpo in linea. Fai entrambi i lati.",v:"plank laterale tecnica corretta"},
  {n:"Ponte glutei a terra",t:"Sdraiata, ginocchia piegate e piedi a terra. Spingi sui talloni e solleva il bacino fino a una linea dritta tra spalle e ginocchia. Stringi i glutei in alto per un secondo e scendi con controllo. Non inarcare la schiena.",v:"ponte glutei esecuzione corretta"},
  {n:"Affondi in avanti",t:"Passo avanti e scendi finché il ginocchio dietro sfiora terra, poi spingi per tornare su. Busto dritto, ginocchio davanti allineato al piede.",v:"affondi in avanti tecnica corretta"},
  {n:"Squat",t:"Piedi alla larghezza delle spalle. Scendi spingendo il sedere indietro, petto aperto, ginocchia verso l'esterno, poi risali spingendo sui talloni.",v:"squat corpo libero tecnica corretta"},
  {n:"Calf raise",t:"In piedi, sollevati sulle punte e scendi lentamente. Pausa breve in alto per sentire il polpaccio.",v:"calf raise polpacci a corpo libero"},
- {n:"Riscaldamento: gatto-mucca",t:"A quattro zampe, alterna inarcamento e arrotondamento della schiena seguendo il respiro. 10 ripetizioni.",v:"gatto mucca esercizio mobilità"},
- {n:"Riscaldamento: world greatest stretch",t:"Affondo profondo con una mano a terra, ruota il busto aprendo il braccio verso il soffitto. Mobilizza anche, schiena e spalle. 8 per lato.",v:"world greatest stretch"}]},
-{sec:"Yoga",items:[
- {n:"Rilassamento / stretching",t:"Pratica dolce per sciogliere la tensione, con posizioni tenute a lungo e respiro lento.",v:"yoga rilassamento stretching principianti"},
- {n:"Mobilità mattutina",t:"Movimenti articolari leggeri per svegliare il corpo: anche, spalle, colonna.",v:"yoga mattina mobilità"},
- {n:"Hatha",t:"Posizioni tenute con calma e attenzione al respiro. Ritmo lento, ottimo per tecnica e concentrazione.",v:"hatha yoga principianti"},
- {n:"Vinyasa / flow",t:"Sequenze che scorrono una nell'altra seguendo il respiro. Più dinamico.",v:"vinyasa yoga flow principianti"},
- {n:"Yin",t:"Posizioni passive tenute per alcuni minuti per lavorare in profondità. Molto lenta.",v:"yin yoga principianti"},
- {n:"Respirazione",t:"Solo lavoro sul respiro, seduta o sdraiata. Calma e aiuta a dormire.",v:"yoga respirazione pranayama principianti"}]},
-{sec:"Corsa",items:[
- {n:"Corsa facile",t:"Ritmo in cui riesci a parlare. È la base dell'allenamento e la maggior parte delle uscite dovrebbe essere così.",v:"corsa facile ritmo conversazione principianti"},
- {n:"Ritmo",t:"Più sostenuto della corsa facile, impegnativo ma controllato, per tratti medio-lunghi.",v:"corsa a ritmo allenamento"},
- {n:"Intervalli",t:"Alterni tratti veloci a tratti di recupero lento o camminata. Allena velocità e resistenza.",v:"corsa intervalli allenamento principianti"},
- {n:"Lungo",t:"La corsa più lunga della settimana, a ritmo facile. Costruisce la resistenza.",v:"corsa lunga lenta allenamento"}]}
+ {n:"Riscaldamento: squat con torsioni",t:"Scendi in squat e, tenendo il bacino stabile, ruota il busto aprendo un braccio verso il soffitto, poi alterna. 10 ripetizioni.",v:"squat con torsioni riscaldamento"},
+ {n:"Riscaldamento: affondo-stretch",t:"Affondo profondo con una mano a terra, ruota il busto aprendo il braccio verso il soffitto. Mobilizza anche, schiena e spalle. Ripeti da entrambi i lati.",v:"affondo stretch con rotazione mobilità"}]}
 ];
 const KEY='allenamenti_v3', AKEY='autoExport';
 function getS(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
@@ -162,15 +150,20 @@ function render(){
  if(cur==='Y'){m.innerHTML=yogaHTML();return}
  if(cur==='R'){m.innerHTML=runHTML();return}
  const c=SCHEDE[cur];
- let h=`<div class="card"><h2>${c.title}</h2><div class="meta">${c.meta}</div>`;
+ let h=`<div class="card"><h2>${c.title}</h2>${c.meta?`<div class="meta">${c.meta}</div>`:''}`;
+ if(c.warm)h+=`<label class="warm"><input type="checkbox" id="warm"><span>${c.warm}</span></label>`;
  let lastSS='';
  c.ex.forEach((x,i)=>{
   if(x.ss&&x.ss!==lastSS){h+=`<div class="ss">${x.ss}</div>`}
   lastSS=x.ss||'';
   h+=`<div class="ex"><div class="top"><div><div class="name">${x.n}</div><div class="eq">${x.e}</div></div><div class="sug">${x.sug}</div></div>`;
-  if(x.f==='min')h+=`<div class="inputs"><label>Minuti<input type="number" step="0.1" id="mn${i}" placeholder="0"></label></div>`;
-  else if(x.f==='reps')h+=`<div class="inputs"><label>Ripetizioni<input type="number" id="rp${i}" placeholder="0"></label></div>`;
-  else h+=`<div class="inputs"><label>Kg<input type="number" step="0.5" id="kg${i}" placeholder="0"></label><label>Ripetizioni<input type="number" id="rp${i}" placeholder="0"></label></div>`;
+  for(let j=0;j<c.sets;j++){
+   h+=`<div class="setrow"><span class="sn">${j+1}</span>`;
+   if(x.f==='sec')h+=`<label>Secondi<input type="number" id="sc${i}_${j}" placeholder="0"></label>`;
+   else if(x.f==='reps')h+=`<label>Ripetizioni<input type="number" id="rp${i}_${j}" placeholder="0"></label>`;
+   else h+=`<label>Kg<input type="number" step="0.5" id="kg${i}_${j}" placeholder="0"></label><label>Ripetizioni<input type="number" id="rp${i}_${j}" placeholder="0"></label>`;
+   h+=`</div>`;
+  }
   h+=`</div>`;
  });
  h+=`<label class="full">Note della sessione (esercizi extra, come ti sei sentita)<textarea id="note" rows="3" placeholder="Facoltativo"></textarea></label>`;
@@ -180,7 +173,7 @@ function render(){
 function yogaHTML(){
  return `<div class="card"><h2>Sessione di yoga</h2><div class="meta">Registra durata, tipo di pratica e note</div>
  <label class="full">Minuti<input type="number" id="yMin" placeholder="es. 15"></label>
- <label class="full">Tipologia di pratica<select id="yType"><option>Rilassamento / stretching</option><option>Mobilità mattutina</option><option>Hatha</option><option>Vinyasa / flow</option><option>Yin</option><option>Respirazione</option><option>Altro</option></select></label>
+ <label class="full">Tipologia di pratica<select id="yType"><option>Stretching</option><option>Hatha</option><option>Vinyasa</option><option>Yin</option><option>Respirazione</option><option>Altro</option></select></label>
  <label class="full">Note<textarea id="yNote" rows="3" placeholder="Come ti sei sentita? Quali posizioni?"></textarea></label>
  <button class="btn" onclick="saveYoga()">Salva sessione</button></div>`;
 }
@@ -189,7 +182,7 @@ function runHTML(){
  <div class="inputs"><label>Distanza (km)<input type="number" step="0.01" id="rKm" placeholder="es. 5" oninput="updPace()"></label>
  <label>Durata (minuti)<input type="number" step="0.1" id="rMin" placeholder="es. 30" oninput="updPace()"></label></div>
  <div class="pace" id="paceBox">Passo medio: <b>--:--</b> min/km</div>
- <label class="full">Tipo di corsa<select id="rType"><option>Facile</option><option>Ritmo</option><option>Intervalli</option><option>Lungo</option></select></label>
+ <label class="full">Tipo di corsa<select id="rType"><option>Fondo</option><option>Fartlek</option><option>Ripetute</option></select></label>
  <label class="full">Note<textarea id="rNote" rows="3" placeholder="Percorso, sensazioni, meteo..."></textarea></label>
  <button class="btn" onclick="saveRun()">Salva sessione</button></div>`;
 }
@@ -211,16 +204,24 @@ function saveRun(){
 }
 function saveScheda(){
  const c=SCHEDE[cur],rows=[];
+ const w=document.getElementById('warm');
+ if(w&&w.checked)rows.push({n:'Riscaldamento',done:true});
+ const gv=id=>{const e=document.getElementById(id);return e?e.value:''};
  c.ex.forEach((x,i)=>{
-  if(x.f==='min'){const mn=document.getElementById('mn'+i).value;if(mn)rows.push({n:x.n,min:mn})}
-  else if(x.f==='reps'){const rp=document.getElementById('rp'+i).value;if(rp)rows.push({n:x.n,rp:rp})}
-  else{const kg=document.getElementById('kg'+i).value,rp=document.getElementById('rp'+i).value;if(kg||rp)rows.push({n:x.n,kg:kg,rp:rp})}
+  const sets=[];
+  for(let j=0;j<c.sets;j++){
+   if(x.f==='sec'){const v=gv('sc'+i+'_'+j);sets.push(v?{sec:v}:null)}
+   else if(x.f==='reps'){const v=gv('rp'+i+'_'+j);sets.push(v?{rp:v}:null)}
+   else{const k=gv('kg'+i+'_'+j),r=gv('rp'+i+'_'+j);sets.push(k||r?{kg:k,rp:r}:null)}
+  }
+  if(sets.some(Boolean))rows.push({n:x.n,sets:sets.map(t=>t||{})});
  });
  if(!rows.length){alert('Inserisci almeno un dato.');return}
  const s=getS();
  s.unshift({id:Date.now(),type:c.key,date:iso(new Date()),label:label(new Date()),rows,notes:document.getElementById('note').value});
  saveS(s);alert('Sessione salvata!');afterSave();
- document.querySelectorAll('main input, main textarea').forEach(i=>i.value='');
+ document.querySelectorAll('main input[type=number], main textarea').forEach(i=>i.value='');
+ if(w)w.checked=false;
  showPR();
 }
 function showPR(){
@@ -228,7 +229,7 @@ function showPR(){
  const s=getS().filter(x=>x.type===key);
  if(!s.length)return;
  const best={};
- s.forEach(sess=>(sess.rows||[]).forEach(r=>{const kg=parseFloat(r.kg)||0;if(kg>(best[r.n]||0))best[r.n]=kg}));
+ s.forEach(sess=>(sess.rows||[]).forEach(r=>{const L=r.sets?r.sets:[r];L.forEach(t=>{const kg=parseFloat(t.kg)||0;if(kg>(best[r.n]||0))best[r.n]=kg})}));
  const list=Object.entries(best).filter(([n,v])=>v>0);
  const el=document.getElementById('pr');
  if(el&&list.length)el.innerHTML='Record attuali: '+list.map(([n,v])=>`${n} <b>${v} kg</b>`).join(' - ');
@@ -237,11 +238,11 @@ function csvEscape(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.repl
 function exportCSV(){
  const all=getS();
  if(!all.length){alert('Non ci sono ancora sessioni da esportare.');return}
- let rows=[['Data','Tipo','Esercizio','Kg','Ripetizioni','Minuti','Km','Passo (min/km)','Note']];
+ let rows=[['Data','Tipo','Esercizio','Serie','Kg','Ripetizioni','Minuti','Secondi','Km','Passo (min/km)','Note']];
  [...all].reverse().forEach(x=>{
-  if(x.type==='Y')rows.push([x.date,'Yoga',x.kind||'','','',x.minutes,'','',x.notes||'']);
-  else if(x.type==='R')rows.push([x.date,'Corsa',x.kind||'','','',x.minutes,x.km,x.pace||'',x.notes||'']);
-  else (x.rows||[]).forEach(r=>rows.push([x.date,TYPES[x.type]||x.type,r.n,r.kg||'',r.rp||'',r.min||'','','',x.notes||'']));
+  if(x.type==='Y')rows.push([x.date,'Yoga',x.kind||'','','','',x.minutes,'','','',x.notes||'']);
+  else if(x.type==='R')rows.push([x.date,'Corsa',x.kind||'','','','',x.minutes,'',x.km,x.pace||'',x.notes||'']);
+  else (x.rows||[]).forEach(r=>{const T=TYPES[x.type]||x.type;if(r.done)rows.push([x.date,T,r.n,'fatto','','','','','','',x.notes||'']);else if(r.sets)r.sets.forEach((t,j)=>rows.push([x.date,T,r.n,j+1,t.kg||'',t.rp||'','',t.sec||'','','',x.notes||'']));else rows.push([x.date,T,r.n,'',r.kg||'',r.rp||'',r.min||'','','','',x.notes||'']);});
  });
  const csv='\uFEFF'+rows.map(r=>r.map(csvEscape).join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
@@ -289,7 +290,8 @@ function sessionCard(x){
  const del=`<button class="del" onclick="del(${x.id})">Elimina</button>`;
  if(x.type==='Y')return `<div class="hist"><div class="hd"><span>Yoga - ${esc(x.kind)}</span><span class="dt">${x.label}</span></div><ul><li>Durata: <span>${esc(x.minutes)} min</span></li></ul>${note}${del}</div>`;
  if(x.type==='R')return `<div class="hist"><div class="hd"><span>Corsa - ${esc(x.kind)}</span><span class="dt">${x.label}</span></div><ul><li>Distanza: <span>${esc(x.km)} km</span></li><li>Durata: <span>${esc(x.minutes)} min</span></li><li>Passo: <span>${esc(x.pace||'--')} min/km</span></li></ul>${note}${del}</div>`;
- const rows=(x.rows||[]).map(r=>`<li>${esc(r.n)}: ${r.min?`<span>${esc(r.min)} min</span> `:''}${r.kg?`<span>${esc(r.kg)} kg</span> `:''}${r.rp?`x ${esc(r.rp)} rip`:''}</li>`).join('');
+ const fmt=t=>t.sec?`<span>${esc(t.sec)}"</span>`:(t.kg?`<span>${esc(t.kg)} kg</span> x ${esc(t.rp||'-')}`:(t.rp?`${esc(t.rp)} rip`:'-'));
+ const rows=(x.rows||[]).map(r=>r.done?`<li>${esc(r.n)}: <span>fatto</span></li>`:r.sets?`<li>${esc(r.n)}: ${r.sets.map(fmt).join(' | ')}</li>`:`<li>${esc(r.n)}: ${r.min?`<span>${esc(r.min)} min</span> `:''}${r.kg?`<span>${esc(r.kg)} kg</span> `:''}${r.rp?`x ${esc(r.rp)} rip`:''}</li>`).join('');
  return `<div class="hist"><div class="hd"><span>${TYPES[x.type]||x.type}</span><span class="dt">${x.label}</span></div><ul>${rows}</ul>${note}${del}</div>`;
 }
 function del(id){if(!confirm('Eliminare questa sessione?'))return;saveS(getS().filter(x=>x.id!==id));render()}
